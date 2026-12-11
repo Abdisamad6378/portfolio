@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Abdisamad Hussein · Portfolio
 
-## Getting Started
+My personal portfolio: a dark, editorial one-page site with heavy motion, built with Next.js and TypeScript.
 
-First, run the development server:
+**Live:** https://abdisamad-portfolio-ten.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+![Preview](public/og.png)
+
+## Highlights
+
+- **Hero choreography.** The name starts in front of the portrait and blends behind the shoulders as you scroll, while the portrait moves towards you.
+- **Curved project carousel.** Cards sit on the inside of a curved wall and loop forever. It responds to drag, swipe, trackpad and the arrow keys, and one short swipe moves exactly one project. Vertical page scrolling passes straight through it.
+- **Smooth scrolling and reveals** with GSAP (ScrollTrigger, SplitText) and Lenis.
+- **Built for real devices.** The site is fully static. The carousel sleeps when it is off screen or idle, the hero loops pause while you scroll, and the portrait shadow is baked into the image instead of being a live filter. Reduced-motion settings are respected.
+- **Responsive.** Laptop and phone have separate layouts for the hero, the carousel and the contact section.
+
+## Stack
+
+- [Next.js](https://nextjs.org) (App Router), React, TypeScript
+- [GSAP](https://gsap.com) with ScrollTrigger and SplitText
+- [Lenis](https://lenis.darkroom.engineering) smooth scrolling
+- `next/font` and `next/image` for self-hosted fonts and responsive images
+- Deployed on [Vercel](https://vercel.com)
+
+## Project structure
+
+```
+src/
+  app/
+    layout.tsx         fonts, metadata, share image
+    page.tsx           the page, section by section
+    globals.css        all styles
+  components/
+    Hero.tsx           portrait, name, intro and info rows
+    ProjectCarousel.tsx  the curved looping carousel
+    Motion.tsx         loader, smooth scroll, scroll animations, cursor
+    Nav.tsx, Sections.tsx, Contact.tsx, Clock.tsx, CopyEmail.tsx
+  data/
+    site.ts            projects, certificates, journey and contact details
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+All the content lives in `src/data/site.ts`. To add a project, add an entry there and put its cover image in `public/images/covers/`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Run it locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run lint
+```
 
-## Learn More
+## Credits
 
-To learn more about Next.js, take a look at the following resources:
+Two project cover photos are used under Creative Commons licences. They are credited in the site footer.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contact
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Email: abdisamadhussein77@gmail.com
+- LinkedIn: [Abdisamad Hussein](https://www.linkedin.com/in/abdisamad-hussein-816671381)
+- GitHub: [@Abdisamad6378](https://github.com/Abdisamad6378)
