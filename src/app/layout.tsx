@@ -43,7 +43,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+    // dark from the first moment, before the stylesheet arrives, so it never flashes white
+    <html lang="en" className={`${inter.variable} ${playfair.variable}`} style={{ backgroundColor: "#0b0b0b" }}>
       <body>{children}</body>
     </html>
   );

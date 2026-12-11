@@ -36,7 +36,10 @@ export default function ProjectCarousel({ projects }: { projects: Project[] }) {
       PW = Math.min(W * (phone ? 0.8 : 0.5), H * 0.48 * 1.5);
       STEP = PW + (phone ? 22 : 44);
       R = phone ? W * 1.1 : W * 0.62;
-      items.forEach((it) => (it.style.width = `${PW}px`));
+      items.forEach((it) => {
+        it.style.width = `${PW}px`;
+        it.style.height = `${PW / 1.5}px`; // older browsers without aspect-ratio
+      });
     };
     let dirty = true; // cards need redrawing
     let running = false;
